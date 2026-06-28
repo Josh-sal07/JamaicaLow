@@ -1,0 +1,993 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Explore · Jamaica Khe Low</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <style>
+      /* ===== SAME DESIGN AS LANDING PAGE ===== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: #000000;
+        overflow-x: hidden;
+        min-height: 100vh;
+        color: white;
+      }
+
+      /* BACKGROUND */
+      .background {
+        width: 100%;
+        height: 100%;
+        min-height: 100vh;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: -2;
+        background: linear-gradient(
+          135deg,
+          #22003f 0%,
+          #16002d 40%,
+          #061230 100%
+        );
+        animation: backgroundPulse 8s ease-in-out infinite;
+      }
+
+      @keyframes backgroundPulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.8;
+        }
+      }
+
+      .glow {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(130px);
+        pointer-events: none;
+        animation: glowFloat 6s ease-in-out infinite;
+      }
+
+      .glow1 {
+        width: 500px;
+        height: 500px;
+        background: #ff00ff;
+        opacity: 0.25;
+        left: -150px;
+        top: 50%;
+        transform: translateY(-50%);
+        animation-delay: 0s;
+      }
+
+      .glow2 {
+        width: 600px;
+        height: 600px;
+        background: #7b00ff;
+        opacity: 0.25;
+        right: -200px;
+        top: 40%;
+        animation-delay: 3s;
+      }
+
+      @keyframes glowFloat {
+        0%,
+        100% {
+          transform: translateY(-50%) scale(1);
+          opacity: 0.25;
+        }
+        50% {
+          transform: translateY(-55%) scale(1.1);
+          opacity: 0.35;
+        }
+      }
+
+      .wave {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 900px;
+        height: 160px;
+        transform: translate(-50%, -50%);
+        background: linear-gradient(
+          90deg,
+          transparent,
+          #ff00ff,
+          #8b00ff,
+          transparent
+        );
+        filter: blur(60px);
+        opacity: 0.8;
+        pointer-events: none;
+        animation: waveMove 8s ease-in-out infinite;
+      }
+
+      @keyframes waveMove {
+        0%,
+        100% {
+          transform: translate(-50%, -50%) scale(1) rotate(0deg);
+          opacity: 0.8;
+        }
+        50% {
+          transform: translate(-50%, -50%) scale(1.2) rotate(2deg);
+          opacity: 1;
+        }
+      }
+
+      /* MAIN CARD */
+      .container {
+        width: 85%;
+        max-width: 1300px;
+        margin: 40px auto;
+        padding: 30px 50px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 25px;
+        backdrop-filter: blur(20px);
+        box-shadow: 0 0 40px rgba(255, 255, 255, 0.05);
+        position: relative;
+        z-index: 2;
+        animation: containerFade 1.5s ease-out;
+      }
+
+      @keyframes containerFade {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* NAVBAR */
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-bottom: 40px;
+      }
+
+      .logo {
+        font-size: 30px;
+        font-weight: bold;
+        letter-spacing: 1px;
+        background: linear-gradient(135deg, #f0e6ff, #c084ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        transition: all 0.5s ease;
+        text-decoration: none;
+      }
+
+      .logo:hover {
+        transform: scale(1.05) rotate(-2deg);
+      }
+
+      nav ul {
+        display: flex;
+        gap: 40px;
+        list-style: none;
+        flex-wrap: wrap;
+      }
+
+      nav a {
+        color: white;
+        text-decoration: none;
+        font-weight: 400;
+        transition: all 0.3s ease;
+        border-bottom: 2px solid transparent;
+        padding-bottom: 5px;
+        position: relative;
+      }
+
+      nav a::after {
+        content: "";
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: linear-gradient(90deg, #ff00ff, #8b00ff);
+        transition: width 0.3s ease;
+      }
+
+      nav a:hover::after {
+        width: 100%;
+      }
+
+      nav a:hover {
+        color: #c084ff;
+        transform: translateY(-2px);
+      }
+
+      /* ===== EXPLORE PAGE CONTENT ===== */
+      .explore-content {
+        animation: slideInUp 1s ease-out;
+      }
+
+      @keyframes slideInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Page Title */
+      .page-title {
+        text-align: center;
+        margin-bottom: 50px;
+      }
+
+      .page-title h1 {
+        font-size: 48px;
+        font-weight: 800;
+        background: linear-gradient(135deg, #f0e6ff, #c084ff);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        animation: textGlow 3s ease-in-out infinite;
+      }
+
+      @keyframes textGlow {
+        0%,
+        100% {
+          filter: drop-shadow(0 0 10px rgba(192, 132, 255, 0.3));
+        }
+        50% {
+          filter: drop-shadow(0 0 30px rgba(192, 132, 255, 0.7));
+        }
+      }
+
+      .page-title p {
+        color: #d0d0d0;
+        font-size: 18px;
+        margin-top: 10px;
+      }
+
+      /* Profile Section */
+      .profile-section {
+        display: flex;
+        gap: 50px;
+        align-items: center;
+        margin-bottom: 50px;
+        background: rgba(255, 255, 255, 0.03);
+        padding: 30px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .profile-section .profile-img {
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        overflow: hidden;
+        flex-shrink: 0;
+        border: 3px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 0 30px rgba(122, 0, 255, 0.3);
+      }
+
+      .profile-section .profile-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .profile-section .profile-info h2 {
+        font-size: 32px;
+        margin-bottom: 10px;
+        color: #d9c9ff;
+      }
+
+      .profile-section .profile-info p {
+        color: #d0d0d0;
+        line-height: 1.8;
+        max-width: 600px;
+      }
+
+      /* Grid Layout for Details */
+      .details-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin: 50px 0;
+      }
+
+      .detail-card {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 20px;
+        padding: 30px;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+
+      .detail-card:hover {
+        transform: translateY(-10px) scale(1.02);
+        box-shadow: 0 20px 40px rgba(122, 0, 255, 0.2);
+        border-color: rgba(122, 0, 255, 0.4);
+      }
+
+      .detail-card .icon {
+        font-size: 40px;
+        color: #c084ff;
+        margin-bottom: 15px;
+      }
+
+      .detail-card h3 {
+        font-size: 24px;
+        margin-bottom: 15px;
+        color: #d9c9ff;
+      }
+
+      .detail-card ul {
+        list-style: none;
+      }
+
+      .detail-card ul li {
+        padding: 8px 0;
+        color: #d0d0d0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .detail-card ul li:last-child {
+        border-bottom: none;
+      }
+
+      .detail-card ul li i {
+        color: #c084ff;
+        width: 20px;
+      }
+
+      /* Skills Tags */
+      .skill-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .skill-tag {
+        background: linear-gradient(
+          135deg,
+          rgba(192, 132, 255, 0.2),
+          rgba(122, 0, 255, 0.2)
+        );
+        padding: 8px 18px;
+        border-radius: 20px;
+        font-size: 14px;
+        border: 1px solid rgba(192, 132, 255, 0.3);
+        transition: all 0.3s ease;
+      }
+
+      .skill-tag:hover {
+        transform: scale(1.05);
+        background: linear-gradient(
+          135deg,
+          rgba(192, 132, 255, 0.4),
+          rgba(122, 0, 255, 0.4)
+        );
+        box-shadow: 0 0 20px rgba(122, 0, 255, 0.2);
+      }
+
+      /* Contact Info */
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .contact-item:last-child {
+        border-bottom: none;
+      }
+
+      .contact-item i {
+        width: 30px;
+        font-size: 20px;
+        color: #c084ff;
+      }
+
+      .contact-item a {
+        color: #d0d0d0;
+        text-decoration: none;
+        transition: 0.3s;
+      }
+
+      .contact-item a:hover {
+        color: #c084ff;
+      }
+
+      /* Buttons */
+      .action-buttons {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+      }
+
+      .btn {
+        padding: 12px 30px;
+        border: none;
+        border-radius: 40px;
+        font-size: 16px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .btn-primary {
+        background: white;
+        color: #1f003f;
+        box-shadow: 0 0 20px rgba(180, 130, 255, 0.4);
+      }
+
+      .btn-primary:hover {
+        background: #dcc6ff;
+        transform: scale(1.05) translateY(-3px);
+        box-shadow: 0 0 50px rgba(175, 122, 255, 0.7);
+      }
+
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        border: 2px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: scale(1.05) translateY(-3px);
+        border-color: #c084ff;
+      }
+
+      /* Back Button */
+      .back-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: white;
+        text-decoration: none;
+        padding: 10px 20px;
+        border-radius: 40px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
+        margin-bottom: 30px;
+      }
+
+      .back-btn:hover {
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateX(-5px);
+      }
+
+      /* Responsive */
+      @media (max-width: 1000px) {
+        .container {
+          padding: 25px 30px;
+          width: 92%;
+        }
+
+        nav {
+          flex-direction: column;
+          gap: 18px;
+        }
+
+        nav ul {
+          gap: 25px;
+          justify-content: center;
+        }
+
+        .profile-section {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .profile-section .profile-info p {
+          margin: 0 auto;
+        }
+
+        .page-title h1 {
+          font-size: 36px;
+        }
+
+        .details-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .container {
+          padding: 18px 16px;
+          width: 96%;
+          margin: 20px auto;
+        }
+
+        .page-title h1 {
+          font-size: 28px;
+        }
+
+        .profile-section .profile-img {
+          width: 150px;
+          height: 150px;
+        }
+
+        .profile-section .profile-info h2 {
+          font-size: 24px;
+        }
+
+        .action-buttons {
+          flex-direction: column;
+        }
+
+        .btn {
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="background">
+      <div class="glow glow1"></div>
+      <div class="glow glow2"></div>
+      <div class="wave"></div>
+    </div>
+
+    <div class="container">
+      <!-- Back Button -->
+      <a href="index.html" class="back-btn">
+        <i class="fas fa-arrow-left"></i> Back to Home
+      </a>
+
+      <!-- Explore Content -->
+      <div class="explore-content">
+        <!-- Page Title -->
+        <div class="page-title">
+          <h1>Explore My Profile</h1>
+          <p>Discover more about my journey, skills, and experience</p>
+        </div>
+
+        <!-- Profile Section -->
+        <div class="profile-section" id="about">
+          <div class="profile-img">
+            <img src="Images/profile1.png" alt="Jamaica Khe Low" />
+          </div>
+          <div class="profile-info">
+            <h2>Jamaica Khe T. Low</h2>
+            <p>
+              Hello! I am Jamaica Khe Low, a Bachelor of Elementary Education
+              (BEEd) graduate who is passionate about learning, personal growth,
+              and building a successful career while providing excellent service
+              through strong communication and dedication.
+            </p>
+            <div class="action-buttons">
+              <a
+                href="files/RESUME_LOW.pdf"
+                download="RESUME_LOW.pdf"
+                class="btn btn-primary"
+              >
+                <i class="fas fa-download"></i> Download CV
+              </a>
+              <a href="#contact" class="btn btn-secondary">
+                <i class="fas fa-envelope"></i> Contact Me
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Details Grid -->
+        <div class="details-grid">
+          <!-- About / Education -->
+          <div class="detail-card">
+            <div class="icon"><i class="fas fa-graduation-cap"></i></div>
+            <h3>Education</h3>
+            <ul>
+              <li>
+                <i class="fas fa-check-circle"></i> Bachelor of Elementary
+                Education (BEED)
+              </li>
+              <li><i class="fas fa-check-circle"></i> Graduated with honors</li>
+              <li>
+                <i class="fas fa-check-circle"></i> Specialized in Early
+                Childhood Education
+              </li>
+              <li>
+                <i class="fas fa-check-circle"></i> Teaching Practicum & Student
+                Teaching
+              </li>
+            </ul>
+          </div>
+
+          <!-- Skills -->
+          <div class="detail-card" id="skills">
+            <div class="icon"><i class="fas fa-code"></i></div>
+            <h3>Skills</h3>
+            <div class="skill-tags">
+              <span class="skill-tag">📚 Lesson Planning</span>
+              <span class="skill-tag">👩‍🏫 Classroom Management</span>
+              <span class="skill-tag">🎯 Student Assessment</span>
+              <span class="skill-tag">💻 Educational Technology</span>
+              <span class="skill-tag">📝 Curriculum Development</span>
+              <span class="skill-tag">🗣️ Communication</span>
+              <span class="skill-tag">🤝 Team Collaboration</span>
+              <span class="skill-tag">📊 Data Analysis</span>
+              <span class="skill-tag">🎨 Creative Teaching</span>
+              <span class="skill-tag">🌐 Digital Literacy</span>
+            </div>
+          </div>
+
+          <!-- Experience -->
+          <div class="detail-card">
+            <div class="icon"><i class="fas fa-briefcase"></i></div>
+            <h3>Experience</h3>
+            <ul>
+              <!-- Waitress Experience -->
+              <li>
+                <i class="fas fa-calendar-alt"></i>
+                <div>
+                  <strong>Waitress – SumoNiku IT Park</strong><br />
+                  <span style="color: #d0d0d0; font-size: 14px"
+                    >2025 · IT Park, Cebu</span
+                  >
+                  <ul
+                    style="
+                      margin-top: 8px;
+                      padding-left: 20px;
+                      list-style: none;
+                    "
+                  >
+                    <li
+                      style="
+                        padding: 4px 0;
+                        font-size: 14px;
+                        color: #d0d0d0;
+                        border-bottom: none;
+                      "
+                    >
+                      <i
+                        class="fas fa-check-circle"
+                        style="
+                          color: #c084ff;
+                          font-size: 12px;
+                          margin-right: 8px;
+                        "
+                      ></i>
+                      Provided excellent customer service
+                    </li>
+                    <li
+                      style="
+                        padding: 4px 0;
+                        font-size: 14px;
+                        color: #d0d0d0;
+                        border-bottom: none;
+                      "
+                    >
+                      <i
+                        class="fas fa-check-circle"
+                        style="
+                          color: #c084ff;
+                          font-size: 12px;
+                          margin-right: 8px;
+                        "
+                      ></i>
+                      Assisted customers with orders
+                    </li>
+                    <li
+                      style="
+                        padding: 4px 0;
+                        font-size: 14px;
+                        color: #d0d0d0;
+                        border-bottom: none;
+                      "
+                    >
+                      <i
+                        class="fas fa-check-circle"
+                        style="
+                          color: #c084ff;
+                          font-size: 12px;
+                          margin-right: 8px;
+                        "
+                      ></i>
+                      Managed cash handling
+                    </li>
+                    <li
+                      style="
+                        padding: 4px 0;
+                        font-size: 14px;
+                        color: #d0d0d0;
+                        border-bottom: none;
+                      "
+                    >
+                      <i
+                        class="fas fa-check-circle"
+                        style="
+                          color: #c084ff;
+                          font-size: 12px;
+                          margin-right: 8px;
+                        "
+                      ></i>
+                      Maintained cleanliness and organization
+                    </li>
+                  </ul>
+                </div>
+              </li>
+
+              <!-- Pre-Service Teacher (Internship) -->
+              <li>
+                <i class="fas fa-calendar-alt"></i>
+                <div>
+                  <strong>Pre-Service Teacher (Internship)</strong><br />
+                  <span style="color: #d0d0d0; font-size: 14px"
+                    >2024 - 2025 · Elementary School</span
+                  >
+                  <ul
+                    style="
+                      margin-top: 8px;
+                      padding-left: 20px;
+                      list-style: none;
+                    "
+                  >
+                    <li
+                      style="
+                        padding: 4px 0;
+                        font-size: 14px;
+                        color: #d0d0d0;
+                        border-bottom: none;
+                      "
+                    >
+                      <i
+                        class="fas fa-check-circle"
+                        style="
+                          color: #c084ff;
+                          font-size: 12px;
+                          margin-right: 8px;
+                        "
+                      ></i>
+                      Assisted in lesson preparation
+                    </li>
+                    <li
+                      style="
+                        padding: 4px 0;
+                        font-size: 14px;
+                        color: #d0d0d0;
+                        border-bottom: none;
+                      "
+                    >
+                      <i
+                        class="fas fa-check-circle"
+                        style="
+                          color: #c084ff;
+                          font-size: 12px;
+                          margin-right: 8px;
+                        "
+                      ></i>
+                      Managed classroom activities
+                    </li>
+                    <li
+                      style="
+                        padding: 4px 0;
+                        font-size: 14px;
+                        color: #d0d0d0;
+                        border-bottom: none;
+                      "
+                    >
+                      <i
+                        class="fas fa-check-circle"
+                        style="
+                          color: #c084ff;
+                          font-size: 12px;
+                          margin-right: 8px;
+                        "
+                      ></i>
+                      Demonstrated strong communication and responsibility
+                    </li>
+                  </ul>
+                </div>
+              </li>
+
+              <!-- Teaching Assistant -->
+              <li>
+                <i class="fas fa-calendar-alt"></i>
+                <div>
+                  <strong>Teaching Assistant</strong><br />
+                  <span style="color: #d0d0d0; font-size: 14px"
+                    >2023 - 2024 · Early Learning Center</span
+                  >
+                </div>
+              </li>
+
+              <!-- Volunteer Tutor -->
+              <li>
+                <i class="fas fa-calendar-alt"></i>
+                <div>
+                  <strong>Volunteer Tutor</strong><br />
+                  <span style="color: #d0d0d0; font-size: 14px"
+                    >2024 - 2025 · Community Program</span
+                  >
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Contact -->
+          <div class="detail-card" id="contact">
+            <div class="icon"><i class="fas fa-envelope"></i></div>
+            <h3>Contact Information</h3>
+            <div class="contact-item">
+              <i class="fas fa-envelope"></i>
+              <a href="mailto:jamaica.khe@email.com">jamaicakhelow@gmail.com</a>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-phone"></i>
+              <a href="tel:+1234567890">09380890676</a>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <span>Tubigon Bohol, Philippines</span>
+            </div>
+            <div style="margin-top: 20px">
+              <a
+                href="mailto:jamaica.khe@email.com"
+                class="btn btn-primary"
+                style="width: 100%; justify-content: center"
+              >
+                <i class="fas fa-paper-plane"></i> Send Email
+              </a>
+            </div>
+          </div>
+
+          <!-- Additional Info -->
+          <div class="detail-card">
+            <div class="icon"><i class="fas fa-heart"></i></div>
+            <h3>Interests & Hobbies</h3>
+            <ul>
+              <li><i class="fas fa-book"></i> Reading & Writing</li>
+              <li><i class="fas fa-palette"></i> Arts & Crafts</li>
+              <li><i class="fas fa-music"></i> Music & Singing</li>
+              <li><i class="fas fa-hiking"></i> Outdoor Activities</li>
+              <li><i class="fas fa-utensils"></i> Cooking & Baking</li>
+              <li><i class="fas fa-hand-holding-heart"></i> Volunteering</li>
+            </ul>
+          </div>
+
+          <!-- Quick Links -->
+          <div class="detail-card">
+            <div class="icon"><i class="fas fa-link"></i></div>
+            <h3>Quick Links</h3>
+            <ul>
+              <li>
+                <i class="fas fa-file-pdf"></i>
+                <a href="#" style="color: #d0d0d0; text-decoration: none"
+                  >Download CV (PDF)</a
+                >
+              </li>
+              <li>
+                <i class="fas fa-graduation-cap"></i>
+                <a href="#" style="color: #d0d0d0; text-decoration: none"
+                  >View Certificates</a
+                >
+              </li>
+              <li>
+                <i class="fas fa-project-diagram"></i>
+                <a href="#" style="color: #d0d0d0; text-decoration: none"
+                  >Portfolio</a
+                >
+              </li>
+              <li>
+                <i class="fas fa-blog"></i>
+                <a href="#" style="color: #d0d0d0; text-decoration: none"
+                  >Blog Posts</a
+                >
+              </li>
+              <li>
+                <i class="fas fa-calendar-check"></i>
+                <a href="#" style="color: #d0d0d0; text-decoration: none"
+                  >Book a Meeting</a
+                >
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Footer / Call to Action -->
+        <div
+          style="
+            text-align: center;
+            margin-top: 40px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+          "
+        >
+          <h3 style="color: #d9c9ff; margin-bottom: 15px">Let's Connect!</h3>
+          <p style="color: #d0d0d0; margin-bottom: 20px">
+            I'm always open to new opportunities, collaborations, and meaningful
+            conversations.
+          </p>
+          <div
+            class="socials"
+            style="display: flex; gap: 15px; justify-content: center"
+          >
+            <a
+              href="https://www.tiktok.com/@low_khe?is_from_webapp=1&sender_device=pc"
+              style="
+                width: 45px;
+                height: 45px;
+                border: 2px solid white;
+                border-radius: 50%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                color: white;
+                text-decoration: none;
+                transition: 0.3s;
+                font-size: 18px;
+              "
+            >
+              <i class="fab fa-tiktok"></i>
+            </a>
+            <a
+              href="https://www.facebook.com/maikhe.low"
+              style="
+                width: 45px;
+                height: 45px;
+                border: 2px solid white;
+                border-radius: 50%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                color: white;
+                text-decoration: none;
+                transition: 0.3s;
+                font-size: 18px;
+              "
+            >
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a
+              href="https://l.facebook.com/l.php?u=https%3A%2F%2Fwww.instagram.com%2F_u%2Fkhe_low%3Figsh%3DMWJ4ZXlueGVoaHU2Yg%253D%253D%26fbclid%3DIwZXh0bgNhZW0CMTAAYnJpZBEyVGVWdmdTZTVtM3hWUWRqY3NydGMGYXBwX2lkEDIyMjAzOTE3ODgyMDA4OTIAAR59wnum0nAyfoRbLhys8f2ZUZWEJyJs8hj11Y0bLaLhYeTJ89Ymugd4ZOhqbQ_aem_BxF6jALogOjrQKAzNs7JSA&h=AUCCswjipk9B2f0lcjeegZx5FRS5eAJ0PIE2M8D9AUx9iK3W6P7bXn_c-HGmnhCyW2Sx7_7i05qCGvemk7Fs0pujivFrHEGeCVae1tMey91g_czFfn4jF5cjPBe46oNN"
+              style="
+                width: 45px;
+                height: 45px;
+                border: 2px solid white;
+                border-radius: 50%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                color: white;
+                text-decoration: none;
+                transition: 0.3s;
+                font-size: 18px;
+              "
+            >
+              <i class="fab fa-instagram"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
